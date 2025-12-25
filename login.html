@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auction Platform - Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: url('https://contemporarylynx.co.uk/wp-content/uploads/2019/09/auction-hammer.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+        .login-container {
+            text-align: center;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 95%;
+            max-width: 450px;
+        }
+
+        .login-container h1 {
+            color: #1e90ff;
+            margin-bottom: 20px;
+        }
+
+        .login-container label {
+            display: block;
+            margin-bottom: 5px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .login-container input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .login-container button {
+            width: 90%;
+            padding: 10px;
+            background-color: #1e90ff;
+            border: none;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-container button:hover {
+            background-color: #1c86ee;
+        }
+
+        .error {
+            color: red;
+            display: block; /* Ensure error message is visible */
+            margin-top: 10px;
+        }
+
+        .signup-link,
+        .forgot-password-link {
+            margin-top: 20px;
+        }
+
+        .signup-link a,
+        .forgot-password-link a {
+            color: #1e90ff;
+            text-decoration: none;
+        }
+
+        .signup-link a:hover,
+        .forgot-password-link a:hover {
+            text-decoration: underline;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 10px 0;
+        }
+
+        .remember-me input {
+            margin-right: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container input, .login-container button {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 20px;
+            }
+
+            .login-container h1 {
+                font-size: 24px;
+            }
+
+            .login-container input, .login-container button {
+                width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Login</h1>
+        <form action="login.php" method="post">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required><br>
+
+            <div class="remember-me">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">Remember me</label>
+            </div>
+
+            <button type="submit">Login</button>
+
+            <div class="forgot-password-link">
+                <p><a href="reset_password.php">Forgot Password?</a></p>
+            </div>
+
+            <div class="signup-link">
+                <p>Don't have an account? <a href="http://localhost/wt/index.html">Sign Up</a></p>
+            </div>
+
+            <?php if (isset($error_message)): ?>
+                <p class="error"><?php echo htmlspecialchars($error_message); ?></p>
+            <?php endif; ?>
+        </form>
+    </div>
+</body>
+</html>

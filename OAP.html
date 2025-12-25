@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auction Platform</title>
+    <style>
+        /* Existing styles here... */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #f4f4f4;
+            padding: 20px;
+            text-align: center;
+        }
+        .user-profile {
+            float: right;
+            padding: 10px;
+        }
+        .dropdown-content a {
+            text-decoration: none;
+            color: #000;
+            display: block;
+            padding: 10px;
+        }
+        .content {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        .main-content {
+            flex: 3;
+        }
+        .auction-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+        }
+        .card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .sidebar {
+            flex: 1;
+            background: #f4f4f4;
+            padding: 20px;
+            border-left: 1px solid #ddd;
+        }
+        footer {
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 10px;
+            position: absolute;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><img src="https://media.istockphoto.com/id/1471421255/vector/auction-hammer-gavel-symbol-flat-icon-long-shadow-design-blue-background.jpg?b=1&s=170x170&k=20&c=LIyHlUzJca1BMH4Wq7zSuKkGHWmYfmhZsZk5_o2D2qs=" alt="Auction Hammer Icon" style="width: 100px; height: 100px; border-radius: 50%; padding-top:20px;"> Online Auction Platform</h1>
+        <div class="user-profile">
+            <span>User Name</span>
+            <div class="dropdown-content">
+                <a href="login.html">Logout</a>
+                <a href="stc.html">Sell</a>
+            </div>
+        </div>
+    </header>
+    
+    <div class="content">
+        <div class="main-content">
+            <h1>Available Auction Items</h1>
+            <div class="auction-list">
+                <?php
+                // Database connection
+                $servername = "localhost";
+                $username = "root";
+                $password = "";
+                $dbname = "auction_platform";
+
+                $conn = new mysqli($servername, $username, $password, $dbname);
+
+                // Check connection
+                if ($conn->connect_error) {
+                    die("Connection failed: " . $conn->connect_error);
+                }
+
+                $sql = "SELECT * FROM sellers ORDER BY id DESC";
+                $result = $conn->query($sql);
+
+                if ($result->num_rows > 0) {
+                    while ($row = $result->fetch_assoc()) {
+                        echo "<div class='card'>";
+                        echo "<h2>" . htmlspecialchars($row['itemName']) . "</h2>";
+                        echo "<p>" . htmlspecialchars($row['itemDescription']) . "</p>";
+                        echo "<img src='" . htmlspecialchars($row['itemImage']) . "' alt='" . htmlspecialchars($row['itemName']) . "'>";
+                        echo "<p>Starting Bid: INR " . htmlspecialchars($row['startingBid']) . "</p>";
+                        echo "<button>Place Bid</button>";
+                        echo "</div>";
+                    }
+                } else {
+                    echo "<p>No items found.</p>";
+                }
+
+                $conn->close();
+                ?>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <h1 class="top">Bids Of The Week</h1>
+            <p>The top bids of the week are...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Online Auction Platform &copy; 2024</p>
+    </footer>
+</body>
+</html>

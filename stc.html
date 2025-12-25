@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: url('https://contemporarylynx.co.uk/wp-content/uploads/2019/09/auction-hammer.jpg') no-repeat center center;
+            background-size: cover;
+        }
+        .seller-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+        .seller-container h1 {
+            color: #1e90ff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .seller-container input, .seller-container textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .seller-container button {
+            width: 90%;
+            padding: 10px;
+            background-color: #1e90ff;
+            border: none;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: auto;
+            margin-right: auto;
+            display: block;
+        }
+        .seller-container button:hover {
+            background-color: #1c86ee;
+        }
+        .seller-container .terms {
+            text-align: left;
+            margin: 20px 0;
+            font-size: 12px;
+            height: 150px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        .seller-container .terms input {
+            width: auto;
+            margin-left: 0;
+        }
+        .error {
+            display: none;
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="seller-container">
+        <h1>Seller Page</h1>
+        <form id="seller-form" action="seller_upload.php" method="POST" enctype="multipart/form-data">
+            <input type="text" name="itemName" id="itemName" placeholder="Item Name" required>
+            <input type="text" name="itemDescription" id="itemDescription" placeholder="Item Description" required>
+            <input type="number" name="startingBid" id="startingBid" placeholder="Starting Bid" required>
+            <input type="text" name="itemCategory" id="itemCategory" placeholder="Item Category" required>
+            <input type="file" name="itemImage" id="itemImage" accept="image/*" required>
+            <input type="text" name="sellerAddress" id="sellerAddress" placeholder="Address" required>
+            <input type="tel" name="sellerPhone" id="sellerPhone" placeholder="Mobile Number" required>
+            <div class="terms">
+                <h2>Terms and Conditions</h2>
+                <p>
+                    <!-- Terms and conditions text here -->
+                </p>
+                <label>
+                    <input type="checkbox" id="termsCheckbox" required> I agree to the terms and conditions
+                </label>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+        <div class="error" id="error">Please fill all fields and accept the terms and conditions.</div>
+    </div>
+
+    <script>
+        document.getElementById('seller-form').addEventListener('submit', function(event) {
+            const itemName = document.getElementById('itemName').value;
+            const itemDescription = document.getElementById('itemDescription').value;
+            const startingBid = document.getElementById('startingBid').value;
+            const itemCategory = document.getElementById('itemCategory').value;
+            const itemImage = document.getElementById('itemImage').files[0];
+            const sellerAddress = document.getElementById('sellerAddress').value;
+            const sellerPhone = document.getElementById('sellerPhone').value;
+            const termsCheckbox = document.getElementById('termsCheckbox').checked;
+
+            if (!itemName || !itemDescription || !startingBid || !itemCategory || !itemImage || !sellerAddress || !sellerPhone || !termsCheckbox) {
+                document.getElementById('error').style.display = 'block';
+                event.preventDefault();  // Prevent form submission
+            } else {
+                document.getElementById('error').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
